@@ -1,5 +1,7 @@
 # llm-como-cola
 
+[![tests](https://github.com/CamposJulca/llm-como-cola/actions/workflows/tests.yml/badge.svg)](https://github.com/CamposJulca/llm-como-cola/actions/workflows/tests.yml)
+
 **Un servidor de modelos de lenguaje es una cola, y regularlo es un problema de control con retardo endógeno.**
 
 Cuando un servidor atiende un LLM (por ejemplo Qwen3-14B con vLLM), las solicitudes hacen fila esperando la GPU. Activar el modo de razonamiento mejora las respuestas pero alarga el servicio, y con él la fila. Si un regulador decide cuánto razonamiento permitir según la latencia que observa, **su propia decisión cambia esa latencia, y además la observa tarde**: una latencia solo se conoce cuando la solicitud termina.
